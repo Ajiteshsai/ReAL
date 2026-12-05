@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101813">
+  <meta name="description" content="ReAL — precious metals and stock market prices, unit conversions, and currency tools.">
+  <title>ReAL — Metals & Markets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="ReAL home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Re<span class="brand-accent">A</span>L</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#metals">Precious metals</a>
+        <a href="#stocks">Stocks</a>
+        <a href="#tools">Tools</a>
+      </nav>
+      <div class="topbar-right"><span class="market-indicator"><i></i> MARKET WATCH</span><button class="icon-button" id="refresh-all" aria-label="Refresh prices" title="Refresh prices">↻</button></div>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR MARKETS, IN REAL TIME</div>
+          <h1>Know what<br>your <em>assets</em> are worth.</h1>
+          <p>Precious metals and market quotes, all in one clear view. Follow prices, switch units, and convert currencies in a few taps.</p>
+          <a class="hero-link" href="#metals">Explore live prices <span>↓</span></a>
+        </div>
+        <div class="hero-art" aria-label="Abstract ReAL market illustration">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="coin coin-back">Au</div><div class="coin coin-front">R<span>·</span></div>
+          <div class="hero-caption"><span class="caption-dot"></span> PRECISION MEETS CLARITY</div>
+          <div class="floating-label label-top">MARKETS <b>↗</b></div><div class="floating-label label-bottom">EST. FOR THE CURIOUS</div>
+        </div>
+      </section>
+
+      <section class="section" id="metals">
+        <div class="section-heading">
+          <div><div class="eyebrow">01 / PRECIOUS METALS</div><h2>Metal watch</h2><p class="section-subtitle">Spot prices, converted to your preferred currency and weight.</p></div>
+          <div class="control-row">
+            <label class="select-wrap"><span>Currency</span><select id="metal-currency" aria-label="Metal price currency"></select></label>
+            <label class="select-wrap"><span>Price per</span><select id="metal-unit" aria-label="Metal price weight unit">
+              <option value="g">Gram</option><option value="oz">Troy ounce</option><option value="kg">Kilogram</option><option value="dwt">Pennyweight</option><option value="gr">Grain</option>
+            </select></label>
+          </div>
+        </div>
+        <div class="price-grid" id="metal-grid" aria-live="polite">
+          <article class="price-card metal-card" data-metal="XAU"><div class="card-top"><span class="metal-symbol gold-symbol">Au</span><span class="live-tag"><i></i> LIVE</span></div><div class="metal-name">Gold</div><div class="price-value" id="price-XAU">—</div><div class="price-unit" id="unit-XAU">per gram</div><div class="card-bottom"><span>24K spot</span><span class="card-arrow">↗</span></div></article>
+          <article class="price-card metal-card" data-metal="XAG"><div class="card-top"><span class="metal-symbol silver-symbol">Ag</span><span class="live-tag"><i></i> LIVE</span></div><div class="metal-name">Silver</div><div class="price-value" id="price-XAG">—</div><div class="price-unit" id="unit-XAG">per gram</div><div class="card-bottom"><span>Spot price</span><span class="card-arrow">↗</span></div></article>
+          <article class="price-card metal-card" data-metal="XPT"><div class="card-top"><span class="metal-symbol platinum-symbol">Pt</span><span class="live-tag"><i></i> LIVE</span></div><div class="metal-name">Platinum</div><div class="price-value" id="price-XPT">—</div><div class="price-unit" id="unit-XPT">per gram</div><div class="card-bottom"><span>Spot price</span><span class="card-arrow">↗</span></div></article>
+        </div>
+        <div class="section-foot"><span class="status-line" id="metal-status">Connecting to free market data…</span><span>Refreshes automatically · <span id="metal-updated">Waiting for quote</span></span></div>
+      </section>
+
+      <section class="section stocks-section" id="stocks">
+        <div class="section-heading stock-heading">
+          <div><div class="eyebrow">02 / EQUITIES</div><h2>Stock market</h2><p class="section-subtitle">Keep an eye on the companies on your watchlist.</p></div>
+          <div class="stock-actions"><span class="data-note">Quotes update periodically; timing depends on your data plan.</span><button class="button button-quiet" id="stock-settings-toggle">Set up data key <span>＋</span></button></div>
+        </div>
+        <div class="api-setup" id="stock-settings" hidden>
+          <div><strong>Connect stock quotes</strong><p>Enter a free Twelve Data API key to load stock prices. Your key stays in this browser session and is sent only to Twelve Data.</p><a href="https://twelvedata.com/apikey" target="_blank" rel="noreferrer">Get a free API key ↗</a></div>
+          <div class="key-form"><label for="stock-api-key">Twelve Data API key</label><div class="key-input-row"><input id="stock-api-key" type="password" autocomplete="off" placeholder="Paste your API key"><button class="button button-dark" id="save-stock-key">Connect</button></div><small>Free plan quotas and exchange delays apply. Never use a key here if you need it kept secret.</small></div>
+        </div>
+        <div class="stock-tools"><div class="watchlist-label"><span class="watchlist-dot"></span> WATCHLIST</div><form id="add-stock-form" class="add-stock-form"><input id="stock-symbol-input" maxlength="15" placeholder="Add symbol, e.g. AAPL" aria-label="Stock symbol"><button type="submit" aria-label="Add stock">＋</button></form></div>
+        <div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>Company / symbol</th><th>Last price</th><th>Change</th><th>Market status</th><th></th></tr></thead><tbody id="stock-rows"><tr class="empty-row"><td colspan="5"><div class="empty-state"><span class="empty-icon">↗</span><strong>Your watchlist is ready</strong><p>Connect a free quote API key to load current stock prices.</p></div></td></tr></tbody></table></div>
+        <div class="section-foot"><span class="status-line" id="stock-status">Stock quotes need a free API key.</span><span id="stock-updated">No stock quote yet</span></div>
+      </section>
+
+      <section class="section tools-section" id="tools">
+        <div class="section-heading"><div><div class="eyebrow">03 / QUICK TOOLS</div><h2>Make it make sense.</h2><p class="section-subtitle">A couple of handy conversions, right when you need them.</p></div></div>
+        <div class="tools-grid">
+          <article class="tool-card currency-tool"><div class="tool-icon">$<span>↗</span></div><div class="tool-eyebrow">CURRENCY CONVERTER</div><h3>USD, translated.</h3><p>Convert US dollars to a supported currency using the latest available reference rate.</p><div class="converter-row"><label class="amount-input"><span>USD amount</span><div><span>$</span><input id="usd-amount" type="number" min="0" step="any" value="100" aria-label="USD amount"></div></label><span class="swap-arrow">→</span><label class="select-wrap converter-select"><span>Convert to</span><select id="convert-currency" aria-label="Target currency"></select></label></div><div class="conversion-result"><span id="conversion-label">100 USD =</span><strong id="conversion-value">—</strong></div><div class="tool-foot" id="fx-status">Exchange rates from Frankfurter · updates daily</div></article>
+          <article class="tool-card weight-tool"><div class="tool-icon weight-icon">g<span>↔</span></div><div class="tool-eyebrow">METAL WEIGHT CONVERTER</div><h3>Every gram counts.</h3><p>Convert precious-metal weights between common market and jewelry units.</p><div class="converter-row"><label class="amount-input"><span>Amount</span><div><input id="weight-amount" type="number" min="0" step="any" value="10" aria-label="Weight amount"></div></label><label class="select-wrap converter-select"><span>From</span><select id="weight-from" aria-label="Convert weight from"><option value="g">Gram (g)</option><option value="oz">Troy ounce (oz t)</option><option value="kg">Kilogram (kg)</option><option value="dwt">Pennyweight (dwt)</option><option value="gr">Grain (gr)</option></select></label><span class="swap-arrow">→</span><label class="select-wrap converter-select"><span>To</span><select id="weight-to" aria-label="Convert weight to"><option value="oz">Troy ounce (oz t)</option><option value="g">Gram (g)</option><option value="kg">Kilogram (kg)</option><option value="dwt">Pennyweight (dwt)</option><option value="gr">Grain (gr)</option></select></label></div><div class="conversion-result"><span id="weight-result-label">10 g =</span><strong id="weight-result">—</strong></div><div class="tool-foot">1 troy ounce = 31.1034768 grams</div></article>
+        </div>
+      </section>
+      <div class="disclaimer"><span>ⓘ</span> Market data is for informational purposes only and may be delayed. ReAL is not an investment adviser. Always verify prices with your broker or provider before making decisions.</div>
+    </main>
+    <footer><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>Re<span class="brand-accent">A</span>L</span></a><span>Clarity for what matters.</span><span>© <span id="year"></span> ReAL</span></footer>
+  </div>
+</body>
+</html>
